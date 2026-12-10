@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de privacidade do aplicativo miix.">
+  <title>Política de privacidade — miix</title>
+  <style>
+    :root { color-scheme: light; --ink: #25232b; --muted: #625f6b; --line: #e7e4ec; --accent: #6939b8; --paper: #fff; --page: #f7f5fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(860px, calc(100% - 32px)); margin: 40px auto; padding: clamp(24px, 5vw, 56px); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 36px #25163a12; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.15; letter-spacing: -.035em; }
+    h2 { margin: 2.2em 0 .55em; padding-bottom: .3em; border-bottom: 1px solid var(--line); font-size: 1.35rem; line-height: 1.3; }
+    h3 { margin: 1.5em 0 .35em; font-size: 1.08rem; }
+    p { margin: .65em 0; }
+    ul { padding-left: 1.35em; }
+    li { margin: .42em 0; padding-left: .15em; }
+    a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .updated { margin: 0 0 2em; color: var(--muted); font-size: .95rem; }
+    .date-placeholder { color: var(--muted); font-style: italic; }
+    @media (max-width: 560px) { main { width: 100%; margin: 0; border: 0; border-radius: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Política de privacidade do miix</h1>
+  <p class="updated"><strong>Última atualização:</strong> 10 de dezembro de 2026</p>
+
+  <h2>Quem somos</h2>
+  <p>O miix é um aplicativo para Windows de uso interno de uma equipe pequena e fechada, usado para organizar a prospecção comercial de estabelecimentos (comércios). Responsável pelo aplicativo e pelos dados: Juliana Oliveira. Contato para assuntos de privacidade: <a href="mailto:juliana.c.2005@outlook.com">juliana.c.2005@outlook.com</a>.</p>
+
+  <h2>Quem pode usar</h2>
+  <p>O aplicativo é distribuído apenas para pessoas convidadas. Não há cadastro público: cada conta é criada manualmente pela responsável. Cada integrante só acessa os dados da própria equipe.</p>
+
+  <h2>Dados que o aplicativo guarda</h2>
+  <h3>Dados das integrantes da equipe</h3>
+  <ul>
+    <li>E-mail e senha de acesso. A senha é tratada pelo serviço de autenticação (Supabase Auth); o miix não a vê nem a guarda.</li>
+    <li>Nome exibido e papel na equipe (responsável ou assistente).</li>
+    <li>Foto de perfil, se a integrante enviar uma (JPG, PNG ou WebP, até 2 MB). Fica em armazenamento privado, acessível só para a equipe, por links temporários válidos por 1 hora. A foto não é apagada automaticamente: a responsável a exclui manualmente quando a integrante pedir, quando alguém sai da equipe e antes de excluir uma conta ou a equipe.</li>
+    <li>Limites pessoais de uso das consultas, definidos pela responsável.</li>
+  </ul>
+  <h3>Dados de estabelecimentos comerciais (prospecção)</h3>
+  <ul>
+    <li>Nome de identificação, nome fantasia, razão social, CNPJ, segmento e observações.</li>
+    <li>Telefones, endereços, sites e redes sociais, sempre com a <strong>fonte</strong> da informação e a data de confirmação.</li>
+    <li>Etapa no funil comercial, prioridade, histórico de mudanças de etapa, contatos realizados (canal, resumo e resultado) e próximas ações.</li>
+  </ul>
+  <p>São dados de empresas, mas podem incluir dados de pessoas (por exemplo, o telefone de um microempreendedor). São inseridos manualmente pela equipe, a partir de fontes registradas.</p>
+  <h3>Chat interno da equipe</h3>
+  <ul>
+    <li>Mensagens trocadas entre as integrantes e a marcação de leitura.</li>
+    <li>As mensagens deixam de aparecer ao completar <strong>48 horas</strong> e são apagadas por uma rotina automática do banco de dados, que roda a cada 10 minutos.</li>
+    <li>A presença (quem está online) é transmitida em tempo real e não é gravada pelo miix.</li>
+  </ul>
+  <h3>Registro de uso das consultas ao Google</h3>
+  <ul>
+    <li>Para controlar custos, o miix registra quem fez cada consulta, o tipo (busca, detalhes, mapa ou verificação), a data e o resultado. O texto pesquisado não é guardado nesse registro.</li>
+    <li>Por enquanto, o registro não tem prazo automático de expiração. Ele é excluído junto com a conta de quem fez a consulta ou com a equipe. Remover uma integrante da equipe não apaga os registros dela.</li>
+  </ul>
+  <h3>No próprio computador</h3>
+  <ul>
+    <li>Preferência de tema (Claro, Escuro, Mesclado meia-noite ou seguir o sistema).</li>
+    <li>Qual ambiente está em uso (produção ou demonstração) — só o nome do ambiente, nunca e-mail ou senha.</li>
+    <li>A sessão de acesso (token de login), mantida pelo serviço de autenticação para a pessoa continuar conectada.</li>
+  </ul>
+
+  <h2>Integração com o Google Maps Platform</h2>
+  <ul>
+    <li>Ao fazer uma busca, o miix envia ao Google, por meio do servidor do miix, o termo do segmento e a localização escolhida (por exemplo, “padaria em Cambuí, Campinas, SP”). Ao pedir detalhes de um local, ou ao verificar locais já vinculados, envia o identificador do local (Place ID).</li>
+    <li>O miix <strong>guarda apenas o Place ID</strong>. Nome, telefone, site, horário e demais informações exibidas pelo Google não são gravados (exigência dos termos do Google Maps Platform).</li>
+    <li>Ao exibir o mapa, o aplicativo carrega o mapa diretamente do Google; nesse momento o Google recebe dados técnicos da conexão (como o endereço IP), conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidade do Google</a>.</li>
+    <li>O link “Abrir no Google Maps” abre o navegador padrão do Windows.</li>
+    <li>Nenhuma busca é feita automaticamente: cada consulta é iniciada por uma integrante.</li>
+  </ul>
+
+  <h2>Onde os dados ficam</h2>
+  <ul>
+    <li>Banco de dados, autenticação, fotos e funções do servidor: <strong>Supabase</strong>, em servidores na região de São Paulo (sa-east-1).</li>
+    <li>Política de privacidade do Supabase, serviço de infraestrutura do miix: <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a>. Ela complementa esta política e não a substitui.</li>
+  </ul>
+
+  <h2>Notificações</h2>
+  <p>O aplicativo pode mostrar avisos do Windows quando chega uma mensagem no chat, somente se a integrante permitir. O aviso mostra o texto da mensagem no próprio computador; nada é enviado a outro serviço para isso.</p>
+
+  <h2>O que o miix não faz</h2>
+  <ul>
+    <li>Não usa ferramentas de análise, rastreamento ou publicidade.</li>
+    <li>Não vende nem compartilha dados com terceiros, além dos serviços técnicos citados (Supabase e Google Maps Platform).</li>
+    <li>Não envia mensagens em massa nem faz contato automático com estabelecimentos.</li>
+  </ul>
+
+  <h2>Segurança</h2>
+  <ul>
+    <li>O acesso exige login; cada equipe só acessa os próprios dados (regras de acesso no banco de dados).</li>
+    <li>As fotos ficam em área privada.</li>
+    <li>As chaves privadas do Google ficam só no servidor, nunca no aplicativo.</li>
+  </ul>
+
+  <h2>Por quanto tempo guardamos</h2>
+  <ul>
+    <li>Mensagens do chat: até 48 horas.</li>
+    <li>Dados de estabelecimentos e contatos: enquanto forem úteis ao CRM. Se não houver interesse na prospecção ou se o responsável pelo estabelecimento pedir para não receber contatos, o cadastro é excluído manualmente, por inteiro. Estabelecimentos podem ser arquivados (recuperáveis) ou excluídos definitivamente pela responsável.</li>
+    <li>Registro de consultas ao Google: por enquanto, sem prazo automático de expiração; excluído junto com a conta de quem fez a consulta ou com a equipe. Remover uma integrante da equipe não apaga os registros dela.</li>
+    <li>Foto de perfil: sem exclusão automática; a responsável a exclui manualmente quando a integrante pedir, quando alguém sai da equipe e antes de excluir uma conta ou a equipe.</li>
+    <li>Ao excluir uma conta, os dados que ela criou no banco de dados são excluídos junto (exclusão em cascata).</li>
+  </ul>
+
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode exercer os direitos previstos na Lei Geral de Proteção de Dados (LGPD, art. 18) enviando uma solicitação para o e-mail <a href="mailto:juliana.c.2005@outlook.com">juliana.c.2005@outlook.com</a>. As respostas serão enviadas por escrito para o mesmo canal de e-mail. Para sua segurança, poderemos solicitar informações mínimas para confirmar sua identidade ou seu vínculo com o estabelecimento antes de fornecer dados ou executar alterações.</p>
+  <ul>
+    <li><strong>Confirmação da existência de tratamento e acesso aos dados (art. 19 da LGPD):</strong> em formato simplificado, respondemos em <strong>até 15 dias</strong> contados do pedido; a declaração clara e completa, contendo a origem dos dados, a inexistência de registro, os critérios utilizados e a finalidade do tratamento, é fornecida em <strong>até 30 dias</strong> contados do pedido, conforme os prazos aplicáveis a agentes de tratamento de pequeno porte (arts. 14, III, e 15 da Resolução CD/ANPD nº 2/2022).</li>
+    <li><strong>Demais direitos</strong> (correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade; portabilidade, quando aplicável; informação sobre compartilhamento; e revogação do consentimento): os pedidos são analisados e atendidos de imediato quando possível; não sendo possível a adoção imediata da medida, enviaremos resposta indicando as razões de fato ou de direito aplicáveis, nos termos do art. 18, § 4º, da LGPD e das normas da ANPD.</li>
+  </ul>
+
+  <h2>Pedidos de estabelecimentos</h2>
+  <p>Se você é responsável por um estabelecimento, pode fazer, pelo mesmo contato, dois pedidos:</p>
+  <ul>
+    <li><strong>Não receber mais contatos:</strong> o cadastro do estabelecimento é excluído manualmente do miix, por inteiro, da mesma forma que na exclusão dos dados descrita abaixo.</li>
+    <li><strong>Exclusão dos dados:</strong> o cadastro do estabelecimento é excluído do miix, com telefones, endereços, redes sociais, identificador do Google (Place ID), histórico e contatos registrados.</li>
+  </ul>
+  <p><strong>Importante:</strong> Nesta versão do miix, a solicitação de exclusão remove integralmente o cadastro do estabelecimento, incluindo seu histórico e eventual marcação de “Não contatar”. Como o sistema não mantém nenhum registro após a exclusão, o estabelecimento poderá voltar a aparecer em buscas públicas futuras realizadas pela equipe e ser cadastrado novamente.</p>
+
+  <h2>Conta de demonstração</h2>
+  <p>A conta usada na avaliação da Microsoft Store acessa um ambiente separado, com dados inteiramente fictícios e sem consultas reais ao Google.</p>
+
+  <h2>Alterações</h2>
+  <p>Esta política pode ser atualizada; a data no topo indica a versão atual.</p>
+</main>
+</body>
+</html>
